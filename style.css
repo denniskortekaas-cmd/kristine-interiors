@@ -559,6 +559,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* ============================================================
    PORTFOLIO
    ============================================================ */
+.portfolio-more { text-align: center; margin-top: 56px; }
+
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
