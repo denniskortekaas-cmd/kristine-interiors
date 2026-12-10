@@ -1,0 +1,160 @@
+/* ============================================================
+   Portfolio page: portfolio.kristineinteriors.com
+   Loaded after style.css, which supplies the colour and font
+   tokens, .btn, .section-eyebrow, .logo-*, .footer-* and
+   .whatsapp-btn. Everything here is prefixed pf-.
+   ============================================================ */
+
+/* ── Top bar: always solid, the page has no dark hero ── */
+.pf-top {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(250, 247, 242, 0.95);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(44, 26, 14, 0.08);
+}
+.pf-top .container { display: flex; align-items: center; gap: 28px; height: 72px; }
+.pf-top .logo-name    { color: var(--text-primary); }
+.pf-top .logo-tagline { color: var(--brown-light); }
+.pf-home { margin-left: auto; font-size: 14px; color: var(--text-secondary); transition: color var(--transition); }
+.pf-home:hover { color: var(--text-primary); }
+.pf-top-cta { padding: 11px 22px; white-space: nowrap; }
+.pf-short { display: none; }
+.pf-top .logo-name { white-space: nowrap; }
+
+/* ── Intro and project index ── */
+.pf-intro { padding: 72px 0 24px; }
+.pf-intro h1 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.pf-intro h1 em { font-style: italic; font-weight: 400; color: var(--brown-mid); }
+.pf-lead { max-width: 34em; margin-top: 18px; font-size: 17px; color: var(--text-secondary); }
+
+.pf-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.pf-card { display: block; }
+.pf-card-ph {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--cream-dark);
+}
+.pf-card-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+.pf-card:hover .pf-card-ph img { transform: scale(1.03); }
+.pf-card-name { display: block; margin-top: 14px; font-family: var(--font-serif); font-size: 19px; font-weight: 500; line-height: 1.25; }
+.pf-card-sub  { display: block; margin-top: 2px; font-size: 13px; color: var(--brown-light); }
+
+/* ── One project ── */
+.pf-project { padding-top: 96px; scroll-margin-top: 72px; }
+.pf-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 64px;
+  align-items: end;
+  margin-bottom: 32px;
+}
+.pf-head h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.pf-meta { margin-top: 10px; font-size: 14px; color: var(--gold-dark); }
+.pf-note { max-width: 30em; color: var(--text-secondary); }
+
+/* Rows of photos. Each figure's flex-grow is its aspect ratio, so every
+   photo in a row comes out the same height and the row fills the width. */
+.pf-rows { display: flex; flex-direction: column; gap: 12px; }
+.pf-row  { display: flex; gap: 12px; }
+.pf-row figure {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--cream-dark);
+  cursor: zoom-in;
+}
+.pf-row img { width: 100%; height: 100%; object-fit: cover; }
+.js .pf-row img { opacity: 0; transition: opacity 0.6s ease; }
+.js .pf-row img.in { opacity: 1; }
+.pf-row figure:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ── Closing call to action ── */
+.pf-cta { margin-top: 112px; padding: 88px 0; background: var(--brown-dark); color: var(--white); text-align: center; }
+.pf-cta h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.15; }
+.pf-cta p  { margin: 14px auto 0; max-width: 30em; color: rgba(255, 255, 255, 0.65); }
+.pf-cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; }
+
+/* ── Footer ── */
+.pf-foot { padding-top: 56px; }
+.pf-foot-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px 48px;
+  padding-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pf-foot-links { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.pf-foot-links a { font-size: 14px; color: rgba(255, 255, 255, 0.55); transition: color var(--transition); }
+.pf-foot-links a:hover { color: var(--white); }
+
+/* ── Photo viewer ── */
+.pf-lb {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: #17100b; color: var(--white);
+}
+.pf-lb[open] { display: grid; grid-template-rows: 64px minmax(0, 1fr) 72px; }
+.pf-lb::backdrop { background: #17100b; }
+.pf-lb button {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: rgba(255, 255, 255, 0.8); transition: background var(--transition), color var(--transition);
+}
+.pf-lb button:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
+.pf-lb button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pf-lb button svg { width: 24px; height: 24px; }
+.pf-lb-close { grid-row: 1; justify-self: end; align-self: center; margin-right: 12px; }
+.pf-lb-stage { grid-row: 2; display: flex; align-items: center; justify-content: center; padding: 0 24px; min-height: 0; touch-action: pan-y; }
+.pf-lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.pf-lb-bar { grid-row: 3; display: flex; align-items: center; justify-content: center; gap: 20px; }
+.pf-lb-bar p { min-width: 15em; text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.7); }
+
+/* ── Narrow screens ── */
+@media (max-width: 900px) {
+  .pf-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .pf-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 640px) {
+  .pf-top .container { height: 64px; gap: 16px; }
+  .pf-home { display: none; }
+  .pf-top-cta { margin-left: auto; padding: 10px 16px; font-size: 12px; }
+  .pf-long { display: none; }
+  .pf-short { display: inline; }
+  .pf-top .logo-tagline { display: none; }
+  .pf-intro { padding-top: 48px; }
+  .pf-index { margin-top: 36px; }
+  .pf-project { padding-top: 72px; scroll-margin-top: 64px; }
+  .pf-head { margin-bottom: 24px; }
+  /* Mixed rows stack; a row of two portraits stays side by side. */
+  .pf-rows, .pf-row { gap: 8px; }
+  .pf-row:not(.pp) { flex-direction: column; }
+  .pf-row:not(.pp) figure { flex: none !important; width: 100%; }
+  .pf-cta { margin-top: 80px; padding: 64px 0; }
+  .pf-lb-stage { padding: 0; }
+  .pf-lb-bar p { min-width: 0; flex: 1; }
+}
+@media (max-width: 380px) {
+  .pf-top .logo-name { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .pf-row img, .pf-card-ph img { transition: none; }
+  .pf-card:hover .pf-card-ph img { transform: none; }
+}

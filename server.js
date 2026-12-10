@@ -47,6 +47,19 @@ app.use(function (req, res, next) {
   next();
 });
 
+// ── Portfolio ─────────────────────────────────────────────────────────────────
+// portfolio.kristineinteriors.com shows portfolio.html at its root; the same
+// page is at /portfolio on the main domain. Images and CSS come from the same
+// folder, so both addresses share them.
+const portfolioPage = path.join(__dirname, 'portfolio.html');
+app.get(['/', '/index.html'], function (req, res, next) {
+  if (req.hostname.startsWith('portfolio.')) return res.sendFile(portfolioPage);
+  next();
+});
+app.get('/portfolio', function (req, res) {
+  res.sendFile(portfolioPage);
+});
+
 app.use(express.static(path.join(__dirname)));
 
 // ── Validate API key at startup ───────────────────────────────────────────────

@@ -28,11 +28,19 @@ The server refuses to start without `RESEND_API_KEY`. A fake value is fine for l
 | `index.html`, `style.css`, `script.js` | The public one-page site |
 | `intake.html` | The private client questionnaire, served at `/intake` and `/intake/<client-name>` |
 | `links.html` | Kristine's own link maker at `/links`: type a client name, get a personal intake link plus a WhatsApp message |
+| `portfolio.html`, `portfolio.css`, `portfolio.js` | The portfolio at **portfolio.kristineinteriors.com** (also at `/portfolio` on the main domain) |
 | `server.js` | Express server: serves the pages, sends form emails through Resend |
-| `images/` | Portfolio and site photos (26 portfolio photos exist, 6 are shown) |
+| `images/` | Site photos and the original project photos |
+| `images/portfolio/` | Web-sized photos for the portfolio page, two sizes each |
 | `video/` | Hero films, a wide and a portrait cut, plus their poster frames |
 
 No build step: plain HTML, CSS and JavaScript.
+
+## Portfolio page
+
+`server.js` sends `portfolio.html` for the root of any host starting with `portfolio.`, so the subdomain and the main site share one codebase, one Railway service and the same images and `style.css`. The subdomain is a custom domain on that Railway service, with a CNAME record for `portfolio` at Namecheap.
+
+Every project, photo, caption and description is in the `PROJECTS` list at the top of `portfolio.js`; the page is built from it. The comment above that list explains how to add a photo: two JPEG sizes, location data (EXIF) stripped, and a row of one photo, two photos, or one landscape plus one portrait. Never use the 5000-pixel originals directly.
 
 ## Every file in this folder is public
 
