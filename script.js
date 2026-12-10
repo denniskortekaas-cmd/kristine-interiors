@@ -399,8 +399,8 @@
 
   // ──────────────────────────────────────────────
   // HERO SLIDESHOW
-  // A new project photo every 5 seconds (keep hx-fill in style.css at the
-  // same 5s); the lines under the caption jump straight to a photo.
+  // A new project photo every 4 seconds (keep hx-fill in style.css at the
+  // same 4s); the lines under the caption jump straight to a photo.
   // ──────────────────────────────────────────────
   (function () {
     var slides = [].slice.call(document.querySelectorAll('.hx-slide'));
@@ -409,8 +409,10 @@
     if (slides.length < 2) return;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var i = 0, timer;
-    function schedule() { clearTimeout(timer); if (!still && !document.hidden) timer = setTimeout(function () { go(i + 1); }, 5000); }
+    function schedule() { clearTimeout(timer); if (!still && !document.hidden) timer = setTimeout(function () { go(i + 1); }, 4000); }
     function go(n) {
+      slides.forEach(function (s) { s.classList.remove('was-on'); });
+      if (n !== i) slides[i].classList.add('was-on'); // keeps drifting while it fades out
       slides[i].classList.remove('is-on'); dots[i].classList.remove('on');
       i = (n + slides.length) % slides.length;
       void dots[i].offsetWidth;                // restart the progress line

@@ -1102,10 +1102,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* ============================================================
    HERO: REAL ROOMS
-   One photographed project per slide, a new one every 5 seconds
+   One photographed project per slide, a new one every 4 seconds
    with a 1-second fade and a slow drift on the photo. The copy sits
    bottom-left like a magazine cover. The timing lives in script.js
-   (5000) and in hx-fill below (5s): change both together.
+   (4000) and in hx-fill below (4s): change both together.
    ============================================================ */
 /* At least one screen tall, taller when the copy needs it (small phones) */
 .hx-a { height: auto; min-height: max(600px, 100vh); min-height: max(600px, 100svh); align-items: flex-end; justify-content: stretch; background: var(--brown-dark); }
@@ -1114,7 +1114,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .hx-slide.is-on { opacity: 1; }
 .hx-slide picture, .hx-slide img { display: block; width: 100%; height: 100%; }
 .hx-slide img { object-fit: cover; transform: scale(1.02); }
-.hx-slide.is-on img { animation: hx-drift 9s ease-out forwards; }
+/* was-on keeps the drift running on the photo that is fading out, so it
+   does not jump back to its starting size mid-fade */
+.hx-slide.is-on img, .hx-slide.was-on img { animation: hx-drift 9s ease-out forwards; }
 @keyframes hx-drift { from { transform: scale(1.02); } to { transform: scale(1.09); } }
 .hx-shade {
   position: absolute; inset: 0;
@@ -1139,7 +1141,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .hx-dots button { width: 44px; height: 28px; display: flex; align-items: center; }
 .hx-dots i { position: relative; display: block; width: 100%; height: 2px; overflow: hidden; background: rgba(255,255,255,0.3); }
 .hx-dots i::after { content: ''; position: absolute; inset: 0; background: var(--white); transform: scaleX(0); transform-origin: left; }
-.hx-dots button.on i::after { animation: hx-fill 5s linear forwards; }
+.hx-dots button.on i::after { animation: hx-fill 4s linear forwards; }
 @keyframes hx-fill { to { transform: scaleX(1); } }
 .hx-dots button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 768px) {
@@ -1157,6 +1159,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 @media (prefers-reduced-motion: reduce) {
   .hx-slide { transition: none; }
-  .hx-slide.is-on img { animation: none; }
+  .hx-slide.is-on img, .hx-slide.was-on img { animation: none; }
   .hx-dots button.on i::after { animation: none; transform: scaleX(1); }
 }
