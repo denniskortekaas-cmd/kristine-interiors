@@ -2,3 +2,12 @@
 node_modules/
 .claude/
 .env
+.vscode/
+
+# Dennis's own research tools, kept on his computer only
+competitor_report.html
+scrape-competitors.js
+scraped_data.json
+
+# Local design work (has its own ignore file too)
+ontwerp/

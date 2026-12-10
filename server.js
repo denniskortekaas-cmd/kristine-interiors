@@ -41,8 +41,9 @@ app.use(express.urlencoded({ extended: true }));
 
 // ── Block sensitive files from static serving ─────────────────────────────────
 app.use(function (req, res, next) {
-  const blocked = ['/package.json', '/package-lock.json', '/.env', '/server.js'];
-  if (blocked.includes(req.path)) return res.status(403).end();
+  const blocked = ['/package.json', '/package-lock.json', '/server.js', '/CLAUDE.md'];
+  // Dot paths (.env, .git, .claude, .vscode) are never public either.
+  if (blocked.includes(req.path) || req.path.includes('/.')) return res.status(403).end();
   next();
 });
 
