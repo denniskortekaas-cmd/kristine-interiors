@@ -12,14 +12,7 @@
   const navbar = document.getElementById('navbar');
 
   function onScroll() {
-    // hero-cream: the floor plan opening is light, so the logo and the menu
-    // need their dark state even before the usual 80px of scrolling. They do
-    // not need the solid bar behind them though: a cream strip over cream
-    // paper still reads as a band, so on-light keeps the bar see-through.
-    var onCream = document.body.classList.contains('hero-cream');
-    var pastTop = window.scrollY > 80;
-    navbar.classList.toggle('scrolled', pastTop || onCream);
-    navbar.classList.toggle('on-light', onCream && !pastTop);
+    navbar.classList.toggle('scrolled', window.scrollY > 80);
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -405,144 +398,29 @@
 
 
   // ──────────────────────────────────────────────
-  // VIDEO HERO
-  // The floor plan rises, the camera dives into the apartment and lands in
-  // the living room. It plays once by itself and stops on the last frame,
-  // which is the room the hero photo always showed. If anything here does
-  // not hold up we never switch it on and the photo hero stays.
+  // HERO SLIDESHOW
+  // A new project photo every 5 seconds (keep hx-fill in style.css at the
+  // same 5s); the lines under the caption jump straight to a photo.
   // ──────────────────────────────────────────────
   (function () {
-    var video = document.getElementById('hero-video');
-    if (!video) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    // A landscape clip on an upright screen is cropped so hard that the floor
-    // plan stops reading as a plan, so an upright screen gets its own cut.
-    var upright = window.innerHeight > window.innerWidth * 1.15;
-    var source = video.getAttribute(upright ? 'data-tall' : 'data-wide');
-    var poster = video.getAttribute(upright ? 'data-tall-poster' : 'data-wide-poster');
-    if (!source) return;
-
-    var LIGHT_UNTIL = 0.24;  // the picture is cream paper: the nav needs its solid state
-    var TEXT_FROM   = 0.45;  // the camera is on its way in: the words arrive
-    var cream = null;
-    var quiet = null;
-
-    function phase() {
-      var d = video.duration || 0;
-      var at = d ? video.currentTime / d : 0;
-
-      var isQuiet = at < TEXT_FROM;
-      if (isQuiet !== quiet) {
-        quiet = isQuiet;
-        document.body.classList.toggle('hero-quiet', isQuiet);
-      }
-
-      var isCream = d ? at < LIGHT_UNTIL : true;
-      if (isCream !== cream) {
-        cream = isCream;
-        document.body.classList.toggle('hero-cream', isCream);
-        onScroll(); // the navbar follows the same switch
-      }
+    var slides = [].slice.call(document.querySelectorAll('.hx-slide'));
+    var dots = [].slice.call(document.querySelectorAll('#hx-dots button'));
+    var cap = document.getElementById('hx-cap');
+    if (slides.length < 2) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var i = 0, timer;
+    function schedule() { clearTimeout(timer); if (!still && !document.hidden) timer = setTimeout(function () { go(i + 1); }, 5000); }
+    function go(n) {
+      slides[i].classList.remove('is-on'); dots[i].classList.remove('on');
+      i = (n + slides.length) % slides.length;
+      void dots[i].offsetWidth;                // restart the progress line
+      slides[i].classList.add('is-on'); dots[i].classList.add('on');
+      cap.textContent = slides[i].getAttribute('data-cap');
+      schedule();
     }
-
-    function settle() {
-      document.body.classList.remove('hero-cream', 'hero-quiet');
-      cream = false;
-      quiet = false;
-      onScroll();
-    }
-
-    // If the video has not arrived within a few seconds it is not worth
-    // swapping the hero out any more, so we leave the photo alone.
-    var givenUp = false;
-    var deadline = setTimeout(function () {
-      if (video.readyState >= 2) return;   // al bruikbaar, laat maar lopen
-      givenUp = true;
-      release();                            // foto terug, woorden terug
-    }, 4000);
-
-    video.addEventListener('timeupdate', phase);
-
-    video.addEventListener('loadeddata', function () {
-      if (!video.duration || givenUp) return;
-      clearTimeout(deadline);
-      clearTimeout(window.__heroRelease);   // the inline safety catch can stand down
-      phase();
-
-      var playing = video.play();
-      if (playing && typeof playing.catch === 'function') {
-        playing.catch(function () {
-          // Autoplay refused: hold the last frame, which is her living room,
-          // rather than leaving a flat drawing and no words on screen.
-          video.currentTime = Math.max(0, video.duration - 0.05);
-          settle();
-        });
-      }
-    });
-
-    video.addEventListener('ended', settle);
-
-    // The film is a one-off on arrival. A phone pauses it the moment you leave
-    // the tab, so coming back would otherwise drop you on a frozen frame with
-    // no words on it. Whenever that happens we jump straight to the end: the
-    // room, with the headline over it, which is where the film was heading.
-    function finish() {
-      if (!video.duration || video.ended) return;
-      try {
-        video.pause();
-        video.currentTime = Math.max(0, video.duration - 0.05);
-      } catch (e) {}
-      settle();
-    }
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') finish();
-    });
-
-    // Coming back through the back button restores the page as it was parked
-    window.addEventListener('pageshow', function (e) { if (e.persisted) finish(); });
-
-    // And if playback stops on its own, without any event to tell us
-    var watchdog = setInterval(function () {
-      if (!document.body.classList.contains('hero-video-on')) { clearInterval(watchdog); return; }
-      if (video.ended || !video.duration) { clearInterval(watchdog); return; }
-      if (video.paused && video.currentTime > 0) { clearInterval(watchdog); finish(); }
-    }, 1200);
-
-    // Hand the hero back to the photo, whatever went wrong. The photo is always
-    // there underneath, so this only has to put the words and the overlay back.
-    function release() {
-      clearTimeout(window.__heroRelease);
-      document.body.classList.remove('hero-video-on', 'hero-waiting', 'hero-cream', 'hero-quiet');
-      video.classList.remove('ready');
-      cream = null;
-      quiet = null;
-      onScroll();
-    }
-
-    ['error', 'abort'].forEach(function (name) {
-      video.addEventListener(name, release);
-    });
-
-    // Claim the hero before anything is downloaded. Without this the photo
-    // underneath is on screen for a moment, so you would see the room the film
-    // ends on before the film has begun. The poster is the film's own first
-    // frame, so the first thing painted is already the drawing.
-    // The inline script at the top of the page already put these on, so that
-    // the photo never flashes. This keeps them on for the browsers that
-    // skipped it, and matches the bookkeeping either way.
-    document.body.classList.add('hero-video-on', 'hero-waiting', 'hero-cream', 'hero-quiet');
-    cream = true;
-    quiet = true;
-    onScroll();
-
-    if (poster) video.poster = poster;
-    video.classList.add('ready');
-    video.src = source;
-    video.preload = 'auto';
-    video.load();
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
   })();
 
 })();

@@ -10,7 +10,7 @@ Kristine edits this site herself with Claude. She is a designer, not a developer
 2. Commit to `main` and push. **Railway deploys every push to `main` automatically**, so a push is a live change within about two minutes.
 3. Open https://kristineinteriors.com after the deploy and check the change on the real site, on desktop and phone width.
 
-To undo a change that went live: `git revert <commit>` and push. The tag `hero-v0-static` holds the site as it was before the hero video, in case she ever wants the photo hero back.
+To undo a change that went live: `git revert <commit>` and push. Tags mark the state before each larger change: `before-hero-a` (the video hero), `before-portfolio-button`, `before-portfolio`, `hero-v0-static` (the original single-photo hero).
 
 ## Run it locally
 
@@ -32,7 +32,6 @@ The server refuses to start without `RESEND_API_KEY`. A fake value is fine for l
 | `server.js` | Express server: serves the pages, sends form emails through Resend |
 | `images/` | Site photos and the original project photos |
 | `images/portfolio/` | Web-sized photos for the portfolio page, two sizes each |
-| `video/` | Hero films, a wide and a portrait cut, plus their poster frames |
 
 No build step: plain HTML, CSS and JavaScript.
 
@@ -61,9 +60,7 @@ Every project, photo, caption and description is in the `PROJECTS` list at the t
 
 ## Things that break easily
 
-**Hero video.** The small inline script at the top of `<body>` in `index.html` chooses between the video and the photo before anything is drawn. Keep it there: moved into `script.js`, the photo flashes on screen first and gives away the room the film ends on. The film plays once on arrival and holds its last frame; anything that interrupts it jumps to that last frame. The script picks the wide or the portrait cut from `data-wide` / `data-tall` on the video tag. Scroll-driven playback was tried and dropped because it stuttered.
-
-If a hero clip is ever re-cut: never speed a clip up with `setpts` (it drops frames), never start a zoom from a standstill (ease in), build zooms from the full-resolution source, and check smoothness per frame with ffmpeg `scdet`.
+**Hero slideshow.** The top of the homepage shows four of Kristine's own project photos, one per project, changing every 5 seconds with a 1-second fade and a slow zoom; the caption names the project on screen. Phones get an upright photo per slide (the `<source>` in each `<picture>`). The timing is in two places that must match: `5000` in the HERO SLIDESHOW block of `script.js` and `hx-fill 5s` in the HERO: REAL ROOMS block of `style.css`. Kristine did not want an AI-generated video here: use real photos of her work only. Until 10 Dec 2026 the hero was an AI film of a floor plan; it is gone, with its files, and can be recovered from the tag `before-hero-a` if ever needed.
 
 **Mobile menu.** `.nav-links` hangs below the nav bar; when closed it must move far enough up to leave the screen entirely, or a cream band shows across the top.
 

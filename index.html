@@ -11,6 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 
+  <!-- The first hero photo: upright on phones, wide everywhere else -->
+  <link rel="preload" as="image" href="images/portfolio/park-horizon-3br-05.jpg" imagesrcset="images/portfolio/park-horizon-3br-05-s.jpg 600w, images/portfolio/park-horizon-3br-05.jpg 1200w" imagesizes="100vw" media="(max-aspect-ratio: 4/5)" />
+  <link rel="preload" as="image" href="images/portfolio/park-horizon-3br-01.jpg" imagesrcset="images/portfolio/park-horizon-3br-01-s.jpg 900w, images/portfolio/park-horizon-3br-01.jpg 1800w" imagesizes="100vw" media="(min-aspect-ratio: 4.01/5)" />
+
   <link rel="stylesheet" href="style.css" />
 
   <!-- Meta Pixel -->
@@ -29,24 +33,6 @@
   <!-- End Meta Pixel -->
 </head>
 <body>
-
-  <!-- Runs before the hero is drawn. script.js does the same thing, but it
-       only loads at the end of the page, and by then the photo has already
-       been on screen for a moment: you would see the room the film ends on
-       before the film has begun. The timer is the safety catch, in case
-       script.js never arrives. -->
-  <script>
-    (function () {
-      try {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        document.body.className += ' hero-video-on hero-waiting hero-cream hero-quiet';
-        window.__heroRelease = setTimeout(function () {
-          document.body.className = document.body.className
-            .replace(/ hero-(video-on|waiting|cream|quiet)/g, '');
-        }, 6000);
-      } catch (e) {}
-    })();
-  </script>
 
   <!-- ========== NAVIGATION ========== -->
   <nav id="navbar">
@@ -71,39 +57,56 @@
   </nav>
 
   <!-- ========== HERO ========== -->
-  <section id="hero" class="hero">
-    <!-- The photo stays as the fallback: if the video never loads, this is
-         the hero exactly as it was before. -->
-    <div class="hero-bg" style="background-image: url('images/park-horizon-2.JPG');"></div>
-    <!-- The script picks the landscape or the upright cut and sets the source,
-         so a phone never downloads the wide one. -->
-    <video
-      id="hero-video"
-      class="hero-video"
-      muted
-      playsinline
-      preload="none"
-      aria-hidden="true"
-      tabindex="-1"
-      data-wide="video/hero.mp4"
-      data-tall="video/hero-portrait.mp4"
-      data-wide-poster="video/hero-poster.jpg"
-      data-tall-poster="video/hero-portrait-poster.jpg"
-    ></video>
-    <div class="hero-overlay"></div>
-    <div class="hero-content fade-in">
-      <p class="hero-eyebrow">Interior Design · Dubai, UAE</p>
-      <h1 class="hero-headline">Interiors That Begin<br /><em>With You</em></h1>
-      <p class="hero-subtext">Customized interiors that are as personal as they are beautiful, designed entirely around you.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Book a Consultation</a>
-        <a href="#portfolio" class="btn btn-outline">View Portfolio</a>
+  <!-- Her own photographed projects, one per slide. Each slide carries an
+       upright crop for phones (the <source>) and a wide one for the rest. -->
+  <section id="hero" class="hero hx-a">
+    <div class="hx-slides">
+      <figure class="hx-slide is-on" data-cap="Park Horizon · Dubai Hills Estate">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="images/portfolio/park-horizon-3br-05-s.jpg 600w, images/portfolio/park-horizon-3br-05.jpg 1200w" sizes="100vw" />
+          <img src="images/portfolio/park-horizon-3br-01.jpg" srcset="images/portfolio/park-horizon-3br-01-s.jpg 900w, images/portfolio/park-horizon-3br-01.jpg 1800w" sizes="100vw" alt="Living room at Park Horizon, Dubai Hills Estate" fetchpriority="high" />
+        </picture>
+      </figure>
+      <figure class="hx-slide" data-cap="Sobha Hartland · Crest A">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="images/portfolio/sobha-hartland-09-s.jpg 600w, images/portfolio/sobha-hartland-09.jpg 1200w" sizes="100vw" />
+          <img src="images/portfolio/sobha-hartland-01.jpg" srcset="images/portfolio/sobha-hartland-01-s.jpg 900w, images/portfolio/sobha-hartland-01.jpg 1800w" sizes="100vw" alt="Living room at Sobha Hartland" loading="lazy" />
+        </picture>
+      </figure>
+      <figure class="hx-slide" data-cap="Park Horizon · Dubai Hills Estate">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="images/portfolio/park-horizon-2br-02-s.jpg 600w, images/portfolio/park-horizon-2br-02.jpg 1200w" sizes="100vw" />
+          <img src="images/portfolio/park-horizon-2br-01.jpg" srcset="images/portfolio/park-horizon-2br-01-s.jpg 900w, images/portfolio/park-horizon-2br-01.jpg 1800w" sizes="100vw" alt="Living room at Park Horizon, two bedrooms" loading="lazy" />
+        </picture>
+      </figure>
+      <figure class="hx-slide" data-cap="Residence 29 · District One">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="images/portfolio/district-one-03-s.jpg 600w, images/portfolio/district-one-03.jpg 1200w" sizes="100vw" />
+          <img src="images/portfolio/district-one-01.jpg" srcset="images/portfolio/district-one-01-s.jpg 900w, images/portfolio/district-one-01.jpg 1800w" sizes="100vw" alt="Living room at Residence 29, District One" loading="lazy" />
+        </picture>
+      </figure>
+    </div>
+    <div class="hx-shade"></div>
+    <div class="container hx-inner">
+      <div class="hx-copy">
+        <p class="hero-eyebrow">Interior Design · Dubai, UAE</p>
+        <h1 class="hero-headline">Interiors That Begin<br /><em>With You</em></h1>
+        <p class="hero-subtext">Customized interiors that are as personal as they are beautiful, designed entirely around you.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+          <a href="https://portfolio.kristineinteriors.com/" class="btn btn-outline">View Portfolio</a>
+        </div>
+      </div>
+      <div class="hx-meta">
+        <p class="hx-cap" id="hx-cap" aria-live="polite">Park Horizon · Dubai Hills Estate</p>
+        <div class="hx-dots" id="hx-dots">
+          <button class="on" aria-label="Photo 1"><i></i></button>
+          <button aria-label="Photo 2"><i></i></button>
+          <button aria-label="Photo 3"><i></i></button>
+          <button aria-label="Photo 4"><i></i></button>
+        </div>
       </div>
     </div>
-    <a href="#about" class="hero-scroll-hint" aria-label="Scroll down">
-      <span class="scroll-line"></span>
-      <span class="scroll-label">Scroll</span>
-    </a>
   </section>
 
   <!-- ========== SERVICES ========== -->
